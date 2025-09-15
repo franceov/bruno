@@ -1,0 +1,10 @@
+Design Memo — Waitlist Manager (Singly Linked List)
+
+How the list works
+This program implements a singly linked list from scratch to manage a waitlist. Each person is stored in a Node that holds a name and a pointer to the next Node. The LinkedList keeps a reference to the first node (head). Adding to the front creates a new Node whose next points to the former head; the new node becomes the head. Adding to the end traverses from head to the tail (node whose next is None) and links the new node there. Removing by name walks the list while keeping track of the previous node; when a match is found, the previous node’s next pointer is redirected to skip over the removed node. Edge cases such as an empty list or removing the head are handled explicitly.
+
+Role of head
+The head is the single entry point to the structure. If head is None, the list is empty. All operations start from head and proceed by following next pointers. Updating head correctly is essential when inserting at the front or removing the first element; otherwise the list would lose access to its nodes, causing logical errors or memory leaks in lower-level languages.
+
+When a custom list is useful
+Custom linked lists are useful when you need precise control over insertion/removal without reshuffling existing memory (e.g., O(1) front insertions), or when modeling streams/queues that grow unpredictably. In high-performance or memory-constrained systems, avoiding contiguous reallocation (as with dynamic arrays) can be beneficial. They also make sense for specialized behaviors—such as splicing, stable iterators, or intrusive lists—common in systems programming, real-time scheduling, or building internal tools where the semantics must be explicit and predictable.
